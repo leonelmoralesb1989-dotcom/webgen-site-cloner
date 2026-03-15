@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CloneJob {
+  id         String   @id @default(cuid())
+  status     String   @default("pending")
+  // pending | scraping | analyzing | building | packaging | uploading | completed | failed
+  sourceUrl  String
+  kitName    String?
+  screenshot String?  // path temporal del screenshot local
+  zipPath    String?  // path en Supabase Storage
+  zipUrl     String?  // URL pública de descarga
+  error      String?
+  logs       String[] @default([])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("clone_jobs")
+}
